@@ -1,0 +1,10 @@
+<div class="page-h"><div><h1>Wallet</h1></div></div>
+<div class="grid g3" style="margin-bottom:18px"><div class="stat <?= $balance < $low ? 'bad' : 'ok' ?>"><div class="l">Balance</div><div class="v"><?= e(money($balance)) ?></div></div>
+<div class="stat"><div class="l">Total recharge</div><div class="v"><?= e(money($recharged)) ?></div></div><div class="stat"><div class="l">Total spent</div><div class="v"><?= e(money($used)) ?></div></div></div>
+<?php if (\App\Core\Auth::can('finance', true)): ?><form class="card" method="post" action="<?= e(url('/finance/wallet/recharge')) ?>"><?= csrf_field() ?><h2>Add money to wallet (manual entry)</h2>
+<p class="hint">This only records the panel balance — you pay the courier yourself. Enter here the amount you paid the courier.</p>
+<div class="row"><div class="f"><label class="l">Amount (₹)</label><input type="number" step="0.01" name="amount" required></div><div class="f"><label class="l">Reference / UTR</label><input type="text" name="reference"></div><div class="f"><label class="l">Note</label><input type="text" name="note"></div></div><button class="btn primary">Add</button></form><?php endif; ?>
+<div class="card flush"><div class="table-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Detail</th><th class="num">Credit</th><th class="num">Debit</th><th class="num">Balance</th></tr></thead><tbody>
+<?php foreach ($rows as $t): ?><tr><td class="nowrap"><?= e(fmt_dt($t['created_at'])) ?></td><td><?= e($t['remark']) ?></td><td class="num"><?= $t['type'] === 'credit' ? '' . e(money($t['amount'])) : '' ?></td><td class="num"><?= $t['type'] === 'debit' ? '' . e(money($t['amount'])) : '' ?></td><td class="num"><?= e(money($t['balance_after'])) ?></td></tr><?php endforeach; ?>
+<?php if (!$rows): ?><tr><td colspan="5" class="empty">No transactions.</td></tr><?php endif; ?></tbody></table></div></div>
+<?php if ($pages > 1): ?><div class="pager"><?php for ($i = 1; $i <= $pages; $i++): ?><?= $i === $page ? '<span class="on">' . $i . '</span>' : '<a href="' . e(url('/finance/wallet?page=' . $i)) . '">' . $i . '</a>' ?><?php endfor; ?></div><?php endif; ?>

@@ -1,0 +1,10 @@
+.env
+storage/*.sqlite
+storage/logs/*
+!storage/logs/.gitkeep
+storage/labels/*
+!storage/labels/.gitkeep
+storage/installed.lock
+*.zip
+storage/cache/*
+!storage/cache/.gitkeep

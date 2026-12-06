@@ -1,0 +1,10 @@
+<div class="page-h"><div><h1>Rate Cards</h1><p>Zone-wise rates (before GST, unless "rates include GST" is on in Settings). A blank row = no rate for that zone.</p></div></div>
+<div class="alert warn">The rates shown are <b>SAMPLE</b> (demo data). Replace them with your real rate card.</div>
+<?php foreach ($accounts as $a): $b2b = $a['kind'] === 'b2b'; ?><form class="card" id="<?= e($a['code']) ?>" method="post" action="<?= e(url('/setup/ratecards/' . $a['code'])) ?>"><?= csrf_field() ?>
+<h2><?= e($a['label']) ?> <span class="badge muted"><?= e(strtoupper($a['kind'])) ?></span></h2>
+<div class="table-wrap"><table class="tbl"><thead><tr><th>Zone</th><?php if ($b2b): ?><th>Per kg (₹)</th><th>Min charge (₹)</th><?php else: ?><th>1st slab (g)</th><th>1st slab (₹)</th><th>Extra slab (g)</th><th>Extra slab (₹)</th><?php endif; ?><th>RTO % of freight</th></tr></thead><tbody>
+<?php foreach ($zones as $z => $zn): $c = $cards[$a['code']][$z] ?? []; $v = static fn($k, $d = '') => e((string) ($c[$k] ?? $d)); ?><tr><td><b><?= $z ?></b> <span class="small muted"><?= e($zn) ?></span></td>
+<?php if ($b2b): ?><td><input type="number" step="0.01" name="z[<?= $z ?>][per_kg]" value="<?= $v('per_kg') ?>"></td><td><input type="number" step="0.01" name="z[<?= $z ?>][min_charge]" value="<?= $v('min_charge') ?>"></td>
+<?php else: ?><td><input type="number" name="z[<?= $z ?>][first_slab_g]" value="<?= $v('first_slab_g', 500) ?>"></td><td><input type="number" step="0.01" name="z[<?= $z ?>][first_price]" value="<?= $v('first_price') ?>"></td><td><input type="number" name="z[<?= $z ?>][add_slab_g]" value="<?= $v('add_slab_g', 500) ?>"></td><td><input type="number" step="0.01" name="z[<?= $z ?>][add_price]" value="<?= $v('add_price') ?>"></td><?php endif; ?>
+<td><input type="number" step="0.01" name="z[<?= $z ?>][rto_pct]" value="<?= $v('rto_pct', 100) ?>"></td></tr><?php endforeach; ?></tbody></table></div>
+<?php if (\App\Core\Auth::can('setup', true)): ?><button class="btn primary" style="margin-top:10px">Save <?= e($a['label']) ?></button><?php endif; ?></form><?php endforeach; ?>

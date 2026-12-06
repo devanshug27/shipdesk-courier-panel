@@ -1,0 +1,12 @@
+# Shared hosting: sab requests public/ folder ko, baaki folders (src, storage, .env, database...) band
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(\.env|\.git|src|views|database|storage|bin|tests|docs|bootstrap\.php)(/|$) - [F,L]
+  RewriteRule ^$ public/ [L]
+  RewriteCond %{REQUEST_URI} !^/public/
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>

@@ -1,0 +1,5 @@
+<div class="page-h"><div><h1>SLA Breaches</h1><p>Thresholds can be changed in Settings</p></div></div>
+<div class="tabs"><?php foreach ($cats as $k => $l): ?><a class="<?= $tab === $k ? 'on' : '' ?>" href="<?= e(url('/sla?tab=' . $k)) ?>"><?= e($l) ?><span class="c"><?= count($breaches[$k] ?? []) ?></span></a><?php endforeach; ?></div>
+<div class="card flush"><div class="table-wrap"><table class="tbl"><thead><tr><th>AWB</th><th>Order</th><th>Consignee</th><th>Courier</th><th>Status</th><th>Last update</th><th>EDD</th></tr></thead><tbody>
+<?php foreach ($breaches[$tab] ?? [] as $s): ?><tr><td><a class="mono" href="<?= e(url('/shipments/' . $s['id'])) ?>"><?= e($s['awb']) ?></a></td><td><?= e($s['order_no']) ?></td><td><?= e($s['consignee_name']) ?> · <?= e($s['pincode']) ?></td><td><?= e($labels[$s['courier_code']] ?? $s['courier_code']) ?></td><td><?= badge($s['status']) ?></td><td><?= e(fmt_dt($s['last_event_at'] ?? $s['created_at'])) ?></td><td><?= e(fmt_d($s['expected_delivery'])) ?></td></tr><?php endforeach; ?>
+<?php if (empty($breaches[$tab])): ?><tr><td colspan="7" class="empty">No breaches.</td></tr><?php endif; ?></tbody></table></div></div>
